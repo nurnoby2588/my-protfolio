@@ -1,5 +1,6 @@
 import React from 'react'
 import { motion } from "motion/react"
+
 type SubAndTitleProps = {
     subTitle?: string
     title: string,
@@ -7,32 +8,32 @@ type SubAndTitleProps = {
     style?: string;
 }
 
-const SubAndTitle: React.FC<SubAndTitleProps> = ({ subTitle, title, desc, style }) => {
+const SubAndTitle: React.FC<SubAndTitleProps> = ({ subTitle, title, desc, style = '' }) => {
 
     return (
         <>
-            <motion.h4
+            {subTitle && (
+                <motion.p
+                    initial={{ y: -16, opacity: 0 }}
+                    whileInView={{ y: 0, opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5 }}
+                    className={`text-center mb-2 text-base sm:text-lg font-ovo ${style}`}>{subTitle}</motion.p>
+            )}
+            <motion.h2
                 initial={{ y: -20, opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}
-                transition={{
-                    duration: 0.8,
-                    delay: 0.6
-                }}
-                className={`text-center mb-2 text-lg font-ovo ${style}`}>{subTitle}</motion.h4>
-            <motion.h2 initial={{ y: -30, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                transition={{
-                    duration: 0.9,
-                    delay: 1
-                }} className={`text-center text-5xl font-changa-one ${style}`}>{title}</motion.h2>
-            <motion.p initial={{ y: -20, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                transition={{
-                    duration: 1.1,
-                    delay: 1.2,
-                     type: "spring",
-                        stiffness: 100
-                }} className={`font-ovo md:text-center max-w-2xl mx-auto mt-5 mb-12 text-justify ${style}`}>{desc}</motion.p>
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.1 }}
+                className={`text-center text-4xl sm:text-5xl font-changa-one ${desc ? '' : 'mb-10 sm:mb-14'} ${style}`}>{title}</motion.h2>
+            {desc && (
+                <motion.p
+                    initial={{ y: -16, opacity: 0 }}
+                    whileInView={{ y: 0, opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, delay: 0.2 }}
+                    className={`font-ovo text-center max-w-2xl mx-auto mt-5 mb-12 ${style}`}>{desc}</motion.p>
+            )}
         </>
     )
 }

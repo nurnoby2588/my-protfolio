@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import { motion } from "motion/react"
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -9,7 +10,7 @@ import SubAndTitle from "../components/Atoms/SubAndTitle";
 import { CiGrid41 } from "react-icons/ci";
 import { PiListDashes } from "react-icons/pi";
 
-const ProjectPage = () => {
+const ProjectPageContent = () => {
     const searchParams = useSearchParams();
     const router = useRouter();
     const title = searchParams.get("title") // Access the query parameter
@@ -44,5 +45,11 @@ const ProjectPage = () => {
         </div>
     );
 };
+
+const ProjectPage = () => (
+    <Suspense fallback={null}>
+        <ProjectPageContent />
+    </Suspense>
+);
 
 export default ProjectPage;

@@ -1,6 +1,6 @@
 "use client"
 import { useRouter, useSearchParams } from 'next/navigation';
-import React from 'react'
+import React, { Suspense } from 'react'
 import IconButton from '../components/Atoms/IconButton';
 import { IoMdArrowRoundBack } from 'react-icons/io';
 import { CiGrid41, CiGrid42 } from 'react-icons/ci';
@@ -9,7 +9,7 @@ import SubAndTitle from '../components/Atoms/SubAndTitle';
 import { educationInfo, experienceInfo } from '@/assects/assets';
 import { li } from 'motion/react-client';
 
-const page = () => {
+const EducationPageContent = () => {
     const searchParams = useSearchParams();
     const router = useRouter();
     const title = searchParams.get("title") // Access the query parameter
@@ -58,5 +58,11 @@ const page = () => {
         </div>
     );
 }
+
+const page = () => (
+    <Suspense fallback={null}>
+        <EducationPageContent />
+    </Suspense>
+)
 
 export default page

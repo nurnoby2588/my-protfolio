@@ -43,7 +43,7 @@ const TestMe = () => {
 
                 <div className="flex-1 px-10 sm:p-3">
                     <p className="mb-10 max-w-4xl font-ovo p-6 sm:p-0 text-justify text-[var(--foreground)]">
-                        I’m Nurboy, a Backend Developer specializing in Node.js, Express.js, Fastify, Prisma, and modern SQL/NoSQL databases. I focus on building fast, secure, and scalable backend systems with clean architecture and efficient APIs.
+                        I’m Nurnoby, a Backend Developer specializing in Node.js, Express.js, Fastify, Prisma, and modern SQL/NoSQL databases. I focus on building fast, secure, and scalable backend systems with clean architecture and efficient APIs.
                         Previously, I worked as a Backend Developer at Bulipe Tech, contributing to performance improvements and backend workflow optimizations. I’m always learning, exploring system design, and building reliable solutions that scale.
                     </p>
                     <button className="bg-gradient-to-r [#FF6F61] via-[#F0B27A] to-[#5A6FF2] text-white rounded-lg px-4 py-2 shadow hover:brightness-105">contact me</button>

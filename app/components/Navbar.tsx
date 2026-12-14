@@ -1,158 +1,162 @@
-"use client";
-import asstects from "@/assects/assets";
-import Image from "next/image";
-import React, { useEffect, useRef, useState } from "react";
-import { MdArrowOutward } from "react-icons/md";
-import { IoMoonOutline } from "react-icons/io5";
-import { RiMenuUnfold4Fill } from "react-icons/ri";
-import IconButton from "./Atoms/IconButton";
-import Link from "next/link";
-import { MdClose } from "react-icons/md";
-import NavItems from "./Atoms/NavItems";
-import { FiSun } from "react-icons/fi";
-import { motion } from "motion/react"
+"use client"
+
+import asstects from "@/assects/assets"
+import Image from "next/image"
+import { motion, useReducedMotion } from "motion/react"
+import React, { useEffect, useState } from "react"
+import { FiMenu, FiSun, FiX } from "react-icons/fi"
+import { IoMoonOutline } from "react-icons/io5"
 
 type NavbarProps = {
-    isDarkMode?: boolean,
-    setIsDarkMode: React.Dispatch<React.SetStateAction<boolean>>;
+    onToggleTheme: () => void
 }
-// Navigation items
-const navitem = [
-    { route: "home", name: "Home" },
-    { route: "about", name: "About me" },
-    { route: "services", name: "Services" },
-    { route: "skill", name: "Skills" },
-    { route: "work", name: "My Work" },
-    { route: "contact", name: "Contact me" },
-];
-const Navbar: React.FC<NavbarProps> = ({ isDarkMode, setIsDarkMode }) => {
-    const sideMenuRef = useRef<HTMLUListElement | null>(null);
-    const [isScroll, setIsScroll] = useState(false)
-    
-    const openMenu = () => {
-        sideMenuRef.current
-            ? (sideMenuRef.current.style.transform = "translateX(-16rem)")
-            : null;
-    };
 
-    const closeMenu = () => {
-        sideMenuRef.current
-            ? (sideMenuRef.current.style.transform = "translateX(16rem)")
-            : null;
-    };
+const links = [
+    { id: "home", name: "Home" },
+    { id: "about", name: "About" },
+    { id: "services", name: "Services" },
+    { id: "skill", name: "Skills" },
+    { id: "work", name: "Work" },
+]
+
+const sectionIds = [...links.map((link) => link.id), "contact"]
+
+const focusRing =
+    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+
+const iconButton = `flex size-10 items-center justify-center rounded-full text-xl cursor-pointer transition-colors hover:bg-[var(--card-bg-hover)] ${focusRing}`
+
+const Navbar: React.FC<NavbarProps> = ({ onToggleTheme }) => {
+    const [active, setActive] = useState("home")
+    const [scrolled, setScrolled] = useState(false)
+    const [open, setOpen] = useState(false)
+    const reduceMotion = useReducedMotion()
+
     useEffect(() => {
-        window.addEventListener('scroll', () => {
-            if (scrollY > 50) {
-                setIsScroll(true)
+        const onScroll = () => {
+            setScrolled(window.scrollY > 24)
+            let current = "home"
+            for (const id of sectionIds) {
+                const section = document.getElementById(id)
+                if (section && section.getBoundingClientRect().top <= 160) current = id
             }
-            else {
-                setIsScroll(false)
-            }
-        })
+            setActive(current)
+        }
+        onScroll()
+        window.addEventListener("scroll", onScroll, { passive: true })
+        return () => window.removeEventListener("scroll", onScroll)
     }, [])
 
+    useEffect(() => {
+        if (!open) return
+        const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false)
+        window.addEventListener("keydown", onKey)
+        return () => window.removeEventListener("keydown", onKey)
+    }, [open])
+
     return (
-        <>
-            <nav className={`w-full fixed px-5 lg:px-8 xl:px-[8%] py-3 flex items-center justify-between z-40 ${isScroll ? " shadow-sm backdrop-blur-lg transparent-bg" : ""}`}
+        <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4">
+            <nav
+                aria-label="Main"
+                className={`relative mx-auto flex max-w-5xl items-center justify-between gap-3 rounded-full border py-2 pl-3 pr-2 backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300 ${scrolled || open
+                    ? "border-[var(--border)] bg-[var(--nav-bg)] shadow-lg shadow-black/5"
+                    : "border-transparent"
+                    }`}
             >
-                {/* Left Logo */}
-                <motion.a
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.95 }}
-                    href="#top"
-                    className="lg:mr-[10%]">
-                    <Image
-                        src={asstects.nurlogo}
-                        alt="logo"
-                        className="w-20 cursor-pointer  animate-bounce"
-                    />
-
-                </motion.a>
-
-                {/* Center Navigation */}
-                <ul
-                    className={`hidden md:flex items-center justify-center gap-6 lg:gap-8  px-12 py-3  mx-auto ${isScroll ? "" : "shadow-sm rounded-full nab-item-bg"}`}
-                >
-                    {navitem.slice(0,5).map((item, index) => (
-                        <NavItems
-                            className="font-ovo"
-                            name={item?.name}
-                            route={item?.route}
-                            key={index}
+                <a href="#home" aria-label="Nurnoby Rahaman, home" className={`flex min-w-0 items-center gap-3 rounded-lg ${focusRing}`}>
+                    {/* The logo file has empty space around the mark, so the image is drawn larger than its box */}
+                    <span className="relative block h-12 w-14 shrink-0">
+                        <Image
+                            src={asstects.nurlogo}
+                            alt=""
+                            className="pointer-events-none absolute left-1/2 top-1/2 h-auto w-28 max-w-none -translate-x-[43%] -translate-y-1/2"
                         />
-                    ))}
+                    </span>
+                    <span className="flex min-w-0 flex-col border-l border-[var(--border)] pl-3 leading-tight">
+                        <span className="truncate text-sm font-bold sm:text-base">Nurnoby Rahaman</span>
+                        <span className="truncate text-xs text-[var(--muted)]">Full Stack Developer</span>
+                    </span>
+                </a>
+
+                <ul className="relative hidden items-center lg:flex">
+                    {links.map((link) => {
+                        const isActive = active === link.id
+                        return (
+                            <li key={link.id}>
+                                <a
+                                    href={`#${link.id}`}
+                                    aria-current={isActive ? "location" : undefined}
+                                    className={`relative block rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300 ${focusRing} ${isActive ? "text-[var(--bg)]" : "opacity-75 hover:opacity-100"
+                                        }`}
+                                >
+                                    {isActive && (
+                                        <motion.span
+                                            layoutId="nav-active-pill"
+                                            aria-hidden="true"
+                                            className="absolute inset-0 rounded-full bg-[var(--font-color)]"
+                                            transition={reduceMotion
+                                                ? { duration: 0 }
+                                                : { type: "spring", stiffness: 420, damping: 36, mass: 0.8 }}
+                                        />
+                                    )}
+                                    <span className="relative">{link.name}</span>
+                                </a>
+                            </li>
+                        )
+                    })}
                 </ul>
 
-                {/* Right Buttons */}
-                <div className="flex items-center gap-2 justify-end">
-                    <motion.button
-                        whileHover={{ scale: 1.3 }}
-                        whileTap={{ scale: 0.95 }}
-                        onClick={() => {
-                            setIsDarkMode(prev => {
-                                const next = !prev;
-                                // persist the next value
-                                try {
-                                    localStorage.setItem("mode", JSON.stringify(next));
-                                } catch { }
-                                return next;
-                            });
-                        }}
-                        className="text-3xl cursor-pointer"
+                <div className="flex items-center gap-1 sm:gap-2">
+                    <button
+                        type="button"
+                        onClick={onToggleTheme}
+                        aria-label="Toggle color theme"
+                        className={iconButton}
                     >
-                        {isDarkMode ? <IoMoonOutline /> : <FiSun />}
-                    </motion.button>
-
-
-                    {/* Contact Button */}
-                    <motion.a
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="hidden lg:flex items-center gap-3 px-10 py-2 border-2 border-[var(--border)] rounded-full ml-4  "
+                        {/* CSS-driven so the icon is correct on the first paint, before hydration. */}
+                        <IoMoonOutline aria-hidden="true" className="dark:hidden" />
+                        <FiSun aria-hidden="true" className="hidden dark:block" />
+                    </button>
+                    <a
                         href="#contact"
+                        className={`hidden rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--bg)] transition hover:brightness-110 sm:block ${focusRing}`}
                     >
-                        <span> Contact me</span>
-                        <span className="text-xl">
-                            <MdArrowOutward />
-                        </span>
-                    </motion.a>
-
-                    {/* Mobile Menu Button */}
-                    <IconButton
-                        variant="none"
-                        onClick={openMenu}
-                        size="small"
-                       
-                    > <RiMenuUnfold4Fill className="text-3xl block md:hidden" /></IconButton>
+                        Contact me
+                    </a>
+                    <button
+                        type="button"
+                        onClick={() => setOpen((value) => !value)}
+                        aria-expanded={open}
+                        aria-controls="mobile-menu"
+                        aria-label={open ? "Close menu" : "Open menu"}
+                        className={`${iconButton} lg:hidden`}
+                    >
+                        {open ? <FiX /> : <FiMenu />}
+                    </button>
                 </div>
+            </nav>
 
-                {/* Mobile Menu */}
-                <ul
-                    ref={sideMenuRef}
-                    className="font-ovo flex md:hidden flex-col gap-4 py-20 px-10 fixed -right-64 top-0 bottom-0 w-64 z-50 h-screen bg-[var(--rightbar-bg)] transition-transform duration-500"
-                >
-                    {/* Close Button */}
-                    <div>
-                        <MdClose
-                            className="text-3xl cursor-pointer absolute right-8 top-6"
-                            onClick={closeMenu}
-                        />
-                    </div>
-
-                    {/* Mobile Navigation Items */}
-                    {navitem.map((item, index) => (
-                        <NavItems
-                            onClick={closeMenu}
-                            className="font-ovo"
-                            name={item?.name}
-                            route={item?.route}
-                            key={index}
-                        />
+            <div
+                id="mobile-menu"
+                className={`mx-auto mt-2 max-w-5xl origin-top rounded-3xl border border-[var(--border)] bg-[var(--input-bg)] p-3 shadow-xl transition-all duration-300 motion-reduce:transition-none lg:hidden ${open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
+                    }`}
+            >
+                <ul>
+                    {[...links, { id: "contact", name: "Contact me" }].map((link) => (
+                        <li key={link.id}>
+                            <a
+                                href={`#${link.id}`}
+                                onClick={() => setOpen(false)}
+                                className={`block rounded-2xl px-4 py-3 font-medium ${focusRing} ${active === link.id ? "bg-[var(--font-color)] text-[var(--bg)]" : ""}`}
+                            >
+                                {link.name}
+                            </a>
+                        </li>
                     ))}
                 </ul>
-            </nav>
-        </>
-    );
-};
+            </div>
+        </header>
+    )
+}
 
-export default Navbar;
+export default Navbar

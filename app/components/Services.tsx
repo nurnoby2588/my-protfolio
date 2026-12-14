@@ -1,66 +1,131 @@
 "use client"
-import React, { useState } from 'react'
+
+import { MotionConfig, motion, type Variants } from 'motion/react'
+import { FaCode, FaDatabase, FaLock, FaServer } from 'react-icons/fa'
 import SubAndTitle from './Atoms/SubAndTitle'
-import { services } from '@/assects/assets'
-import Link from 'next/link'
-import { FaArrowRightLong } from "react-icons/fa6";
-import { motion, number } from "motion/react"
-import { MdExpandLess, MdExpandMore } from 'react-icons/md'
+
+const easeOut: [number, number, number, number] = [0.22, 1, 0.36, 1]
+
+const cardList: Variants = {
+    hidden: {},
+    visible: { transition: { delayChildren: 0.1, staggerChildren: 0.1 } },
+}
+
+const card: Variants = {
+    hidden: { opacity: 0, y: 32 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: easeOut } },
+}
+
+const tagList: Variants = {
+    hidden: {},
+    visible: { transition: { staggerChildren: 0.05, delayChildren: 0.15 } },
+}
+
+const tag: Variants = {
+    hidden: { opacity: 0, y: 8 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.3, ease: easeOut } },
+}
+
+const services = [
+    {
+        id: 'backend',
+        icon: <FaServer />,
+        title: 'Backend & API Development',
+        description:
+            'Production REST APIs with Node.js and Express — clean routing, validation, and error handling that frontend and mobile teams can build on without friction. .NET Core (MVC) experience when a project calls for it.',
+        tags: ['Node.js', 'Express.js', 'REST APIs', '.NET Core', 'Docker'],
+    },
+    {
+        id: 'database',
+        icon: <FaDatabase />,
+        title: 'Database Design & Performance',
+        description:
+            'Relational and document data modelling with PostgreSQL, MongoDB, Prisma, and Mongoose. Query tuning and Redis caching that cut API response times by up to 30% on live products.',
+        tags: ['PostgreSQL', 'MongoDB', 'Prisma', 'Redis'],
+    },
+    {
+        id: 'auth',
+        icon: <FaLock />,
+        title: 'Authentication & Security',
+        description:
+            'JWT, Firebase Auth, and OAuth2 flows with role-based access control — secure sessions, protected routes, and permission models for products with multiple user roles.',
+        tags: ['JWT', 'Firebase Auth', 'OAuth2', 'RBAC'],
+    },
+    {
+        id: 'fullstack',
+        icon: <FaCode />,
+        title: 'Full-Stack Delivery',
+        description:
+            'End-to-end delivery with Next.js and React on top of the API — dashboards, admin panels, and account flows built with Tailwind CSS and Material UI, shipped and maintained.',
+        tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Material UI'],
+    },
+]
 
 const Services = () => {
-    const [isReadMore, setIsReadMore] = useState<{ [key: number]: boolean }>({});
-    console.log(isReadMore)
-    const handleReadMore = (id: any) => {
-        setIsReadMore((prevState) => ({
-            ...prevState,
-            [id]: !prevState[id], // Toggle the state for the specific card
-        }));
-    }
     return (
-        <div id='services' className='w-full px-[12%] py-10 scroll-mt-20 '>
-            <SubAndTitle style='text-[var(--font-color)]' subTitle='What I Offers' title='My Services'
-                desc='Providing reliable, scalable, and high-quality development solutions to meet modern business and technology needs'
+        <MotionConfig reducedMotion="user">
+            <section
+                id="services"
+                aria-label="Services"
+                className="relative isolate w-full scroll-mt-20 overflow-x-clip px-5 py-16 text-[var(--font-color)] sm:px-8 lg:px-[10%] lg:py-24"
+            >
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-40 top-10 -z-10 size-96 rounded-full bg-[var(--accent)]/8 blur-3xl"
+                />
 
-            ></SubAndTitle>
+                <SubAndTitle
+                    subTitle="What I Do"
+                    title="Services"
+                    desc="Backend-first engineering with the full stack in view — from API architecture and database design to the interfaces that sit on top of them."
+                    style="text-[var(--font-color)]"
+                />
 
-            <motion.ul
-                initial={{ opacity: -50, y: 50, }}
-                whileInView={{ opacity: 1, y: 0, }}
-                // animate={{ opacity: 1, scale: 1 }}
-                transition={{
-                    duration: 1.2,
-                    delay: .6,
-                    // type: "spring",
-                    // stiffness: 100
-                }}
-                className='gap-6 my-10' style={{ display: "grid", gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr)' }}>
-                {services.map((service, index) => (
-                    <motion.li
-                        initial={{ opacity: 0, y: 30 }} // Start hidden and slightly below
-                        animate={{ opacity: 1, y: 0 }}   // Animate to fully visible and in place
-                        transition={{
-                            duration: 0.5, // Animation duration
-                            delay: index * 0.1, // Staggered delay based on index
-                        }}
-                        key={index} className='border  rounded-lg px-8 py-12  hover:-translate-y-1.5 cursor-pointer
-                    card-gradient
-                    bg-[var(--card-bg)] h-fit transition-all duration-500 border-[var(--border)] hover:border-[var(--border)] hover:shadow-[var(--card-shadow)] hover:bg-[var(--card-bg-hover)] '>
-                        <div className='w-7 sm:w-9 h-7 sm:h-9 bg-red-400 rounded-md flex items-center justify-center text-[var(--font-color)]'>
-                            <samp className='text-lg text-white'>{service.icon}</samp>
-                        </div>
-                        <h3 className='text-lg my-4 text-[var(--font-color)]'>{service.title}</h3>
-                        <p className='text-sm text-[var(--font-color)] leading-5'>{isReadMore[service.id] ? service.description : (service.description.slice(0, 80))}{isReadMore[service.id] ? "" : "..."} </p>
-                        <button onClick={() => handleReadMore(service.id)} className='flex items-center gap-2 text-sm mt-5 hover:text-red-400 transition-all duration-700' >
-                            <span >{isReadMore[service.id] ? "Read less" : "Read more"}</span>
-                            <span>{isReadMore[service.id] ? <MdExpandLess /> : <MdExpandMore />} </span>
-                        </button>
-                    </motion.li>
-                ))}
-            </motion.ul>
+                <motion.ul
+                    variants={cardList}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 'some', margin: '0px 0px -60px 0px' }}
+                    className="mx-auto grid max-w-6xl grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-5"
+                >
+                    {services.map(({ id, icon, title, description, tags }) => (
+                        <motion.li
+                            key={id}
+                            variants={card}
+                            whileHover={{ y: -6 }}
+                            transition={{ duration: 0.25, ease: 'easeOut' }}
+                            className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-6 transition-colors duration-300 hover:border-[var(--accent)]/40 sm:p-7"
+                        >
+                            <div
+                                aria-hidden="true"
+                                className="pointer-events-none absolute -top-20 -right-16 size-44 rounded-full bg-[var(--accent)]/15 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
+                            />
 
+                            <span className="relative flex size-11 items-center justify-center rounded-xl bg-[var(--accent)]/10 text-xl text-[var(--accent)] transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
+                                <span aria-hidden="true">{icon}</span>
+                            </span>
 
+                            <h3 className="relative mt-5 text-lg font-semibold sm:text-xl">{title}</h3>
+                            <p className="relative mt-3 flex-1 text-sm leading-6 text-[var(--muted)] sm:text-[15px] sm:leading-7">
+                                {description}
+                            </p>
 
-        </div>
+                            <motion.ul variants={tagList} className="relative mt-5 flex flex-wrap gap-2" aria-label={`${title} tools`}>
+                                {tags.map((technology) => (
+                                    <motion.li
+                                        key={technology}
+                                        variants={tag}
+                                        className="rounded-full border border-[var(--border)] bg-[var(--bg)]/60 px-2.5 py-1 text-[11px] font-medium text-[var(--muted)] sm:text-xs"
+                                    >
+                                        {technology}
+                                    </motion.li>
+                                ))}
+                            </motion.ul>
+                        </motion.li>
+                    ))}
+                </motion.ul>
+            </section>
+        </MotionConfig>
     )
 }
 

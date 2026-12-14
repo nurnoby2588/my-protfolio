@@ -23,7 +23,7 @@ import api from '@/assects/api-1.jpg'
 import frontend from '@/assects/frontend-1.png'
 import logoR from '@/assects/navlogo-r.png'
 import authen from '@/assects/aurh-1.jpg'
-import nurlogo from '@/assects/nurnoby-remove.png'
+import nurlogo from '@/assects/nurnobylogo.png'
 import nlogo from '@/assects/n-removeb.png'
 import mail from '@/assects/mail.png'
 import { IoLogoGithub } from "react-icons/io";

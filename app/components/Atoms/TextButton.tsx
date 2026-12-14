@@ -1,5 +1,6 @@
 import React from 'react'
 type TestButtonProps = {
+    children?: React.ReactNode,
     icon?: React.ReactNode,
     type?: "submit" | "reset" | "button" | undefined,
     name?: React.ReactNode,
@@ -10,7 +11,7 @@ type TestButtonProps = {
     disabled?: boolean; // Disabled state
 
 }
-const TextButton = ({ children, type, onClick, className, size = 'medium', variant = 'danger', disabled = false }) => {
+const TextButton = ({ children, type, onClick, className, size = 'medium', variant = 'danger', disabled = false }: TestButtonProps) => {
     return (
         <button className={className}>
             {children}
