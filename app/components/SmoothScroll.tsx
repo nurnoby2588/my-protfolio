@@ -6,6 +6,9 @@ import { markHeroIntroDone } from './Atoms/heroIntro'
 
 const HEADER_OFFSET = 80
 
+/** Gentle ease-out used for in-page anchor jumps (never for wheel input). */
+const anchorEasing = (t: number) => 1 - Math.pow(1 - t, 4)
+
 /**
  * Smooth (inertial) scrolling for the whole site.
  * - Uses native scrolling under the hood, so sticky/IntersectionObserver/scroll anchoring keep working.
@@ -18,10 +21,18 @@ const SmoothScroll = () => {
     useEffect(() => {
         const lenis = new Lenis({
             autoRaf: true,
-            duration: 1.1,
+            // Damping instead of a fixed duration: each wheel tick only nudges the
+            // target, so continuous scrolling blends into one long glide instead of
+            // restarting a catch-up tween (which is what made it feel steppy).
+            // 0.075 is smoother than the 0.1 default but still tracks the input.
+            lerp: 0.075,
             smoothWheel: true,
-            wheelMultiplier: 0.9,
+            wheelMultiplier: 1,
+            // Touch devices keep their native inertia, which already feels smooth
+            // and stays in sync with the OS.
+            syncTouch: false,
             allowNestedScroll: true,
+            autoResize: true,
         })
 
         const cleanups: Array<() => void> = [() => lenis.destroy()]
@@ -51,7 +62,7 @@ const SmoothScroll = () => {
             event.preventDefault()
             // Never let the hero entrance replay because of an in-page navigation.
             markHeroIntroDone()
-            lenis.scrollTo(top)
+            lenis.scrollTo(top, { duration: 1.1, easing: anchorEasing })
             window.history.pushState(null, '', hash)
         }
 

@@ -33,18 +33,70 @@ const Navbar: React.FC<NavbarProps> = ({ onToggleTheme }) => {
     const reduceMotion = useReducedMotion()
 
     useEffect(() => {
-        const onScroll = () => {
-            setScrolled(window.scrollY > 24)
-            let current = "home"
-            for (const id of sectionIds) {
-                const section = document.getElementById(id)
-                if (section && section.getBoundingClientRect().top <= 160) current = id
-            }
-            setActive(current)
+        const sections = sectionIds
+            .map((id) => document.getElementById(id))
+            .filter((section): section is HTMLElement => section !== null)
+
+        // Section offsets are measured in batches, never inside the scroll
+        // handler: reading getBoundingClientRect() for every section on every
+        // scroll frame forces layout and is the classic cause of scroll jank.
+        let offsets: number[] = []
+        const measure = () => {
+            offsets = sections.map((section) => section.getBoundingClientRect().top + window.scrollY)
         }
-        onScroll()
-        window.addEventListener("scroll", onScroll, { passive: true })
-        return () => window.removeEventListener("scroll", onScroll)
+
+        let ticking = false
+        let lastActive = 'home'
+        let lastScrolled = false
+
+        const update = () => {
+            ticking = false
+            const y = window.scrollY
+
+            const nextScrolled = y > 24
+            if (nextScrolled !== lastScrolled) {
+                lastScrolled = nextScrolled
+                setScrolled(nextScrolled)
+            }
+
+            let current = 'home'
+            for (let index = 0; index < sections.length; index += 1) {
+                if (offsets[index] - 160 <= y) current = sections[index].id
+            }
+            // Only re-render when the active item actually changes.
+            if (current !== lastActive) {
+                lastActive = current
+                setActive(current)
+            }
+        }
+
+        const onScroll = () => {
+            if (ticking) return
+            ticking = true
+            requestAnimationFrame(update)
+        }
+
+        const remeasure = () => {
+            measure()
+            onScroll()
+        }
+
+        measure()
+        update()
+
+        window.addEventListener('scroll', onScroll, { passive: true })
+        window.addEventListener('resize', remeasure)
+        // Webfonts and late images shift section positions; re-measure once they settle.
+        const settleTimers = [window.setTimeout(remeasure, 400), window.setTimeout(remeasure, 1400)]
+        document.fonts?.ready.then(remeasure).catch(() => { })
+        window.addEventListener('load', remeasure, { once: true })
+
+        return () => {
+            window.removeEventListener('scroll', onScroll)
+            window.removeEventListener('resize', remeasure)
+            window.removeEventListener('load', remeasure)
+            settleTimers.forEach((timer) => window.clearTimeout(timer))
+        }
     }, [])
 
     useEffect(() => {

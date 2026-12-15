@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import asstects, { educationInfo, experienceInfo, tools } from '@/assects/assets'
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/react'
@@ -51,8 +51,8 @@ const focusRing =
 
 const cardClassName =
     'group relative flex h-full w-full flex-col items-center gap-2 rounded-2xl border border-[var(--border)] ' +
-    'bg-[var(--card-bg)] px-4 py-6 text-center cursor-pointer transition duration-300 ' +
-    'hover:-translate-y-1 hover:border-[var(--accent)]/50 hover:bg-[var(--card-bg-hover)] hover:shadow-[var(--card-shadow)] ' +
+    'bg-[var(--card-bg)]/80 px-4 py-6 text-center cursor-pointer backdrop-blur-sm transition duration-300 ' +
+    'hover:-translate-y-1 hover:border-[var(--accent)]/45 hover:bg-[var(--card-bg-hover)] hover:shadow-[var(--card-shadow)] ' +
     `${focusRing} motion-reduce:transition-none motion-reduce:hover:translate-y-0`
 
 const highlights = [
@@ -61,8 +61,7 @@ const highlights = [
         icon: <FaRegHandshake />,
         title: 'Experience',
         value: '2.5+',
-        caption: 'Years of Experience',
-        href: { pathname: '/experience', query: { title: 'Experience' } } as const,
+        caption: 'Years building products',
     },
     {
         id: 'education',
@@ -70,15 +69,13 @@ const highlights = [
         title: 'Education',
         value: 'B.Sc.',
         caption: 'Computer Science & Engineering',
-        href: null,
     },
     {
         id: 'projects',
         icon: <AiOutlineProject />,
         title: 'Projects',
         value: '3+',
-        caption: 'Full Stack Projects',
-        href: '#work',
+        caption: 'Real-world products shipped',
     },
 ] as const
 
@@ -103,7 +100,7 @@ const About = () => {
                 />
                 <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute -right-32 bottom-0 -z-10 size-80 rounded-full bg-[var(--accent)]/5 blur-3xl"
+                    className="pointer-events-none absolute -right-32 bottom-0 -z-10 size-80 rounded-full bg-emerald-400/6 blur-3xl"
                 />
 
                 <motion.div
@@ -117,18 +114,18 @@ const About = () => {
                         <div className="relative lg:sticky lg:top-28">
                             <div
                                 aria-hidden="true"
-                                className="absolute -inset-6 -z-10 rounded-full bg-[var(--accent)]/15 blur-3xl"
+                                className="absolute -inset-6 -z-10 rounded-full bg-[var(--accent)]/12 blur-3xl"
                             />
                             <div
                                 aria-hidden="true"
-                                className="absolute inset-0 translate-x-5 translate-y-5 rounded-[2rem] bg-[var(--accent)]/25 sm:translate-x-7 sm:translate-y-7"
+                                className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] border border-[var(--accent)]/20 bg-[var(--accent)]/8 sm:translate-x-6 sm:translate-y-6"
                             />
-                            <div className="relative -rotate-3 overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[var(--card-bg)] shadow-2xl shadow-black/30 transition-transform duration-500 hover:rotate-0 motion-reduce:transition-none motion-reduce:hover:-rotate-3">
+                            <div className="relative overflow-hidden rounded-[2rem] border border-[var(--border)] bg-[var(--card-bg)] shadow-2xl shadow-black/20">
                                 <Image
                                     src={asstects.profileppic}
                                     alt="Portrait of Nurnoby Rahaman"
                                     sizes="(min-width: 1024px) 420px, (min-width: 640px) 384px, 320px"
-                                    className="h-auto w-full object-cover"
+                                    className="h-auto w-full object-cover transition duration-700 hover:scale-[1.02]"
                                 />
                                 <div
                                     aria-hidden="true"
@@ -144,10 +141,13 @@ const About = () => {
                                 Get To Know
                             </p>
                             <h2 className="mt-2 font-changa-one text-4xl leading-tight sm:text-5xl">About Me</h2>
+                            <p className="mt-4 max-w-2xl text-sm leading-7 text-[var(--muted)] sm:text-base">
+                                A backend-focused full-stack engineer who enjoys turning real requirements into clean, reliable systems.
+                            </p>
                         </motion.div>
 
                         <motion.ul variants={cardList} className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                            {highlights.map(({ id, icon, title, value, caption, href }) => (
+                            {highlights.map(({ id, icon, title, value, caption }) => (
                                 <motion.li key={id} variants={fadeUp} className="h-full">
                                     {id === 'experience' ? (
                                         <button
@@ -158,11 +158,7 @@ const About = () => {
                                         >
                                             <CardContent icon={icon} title={title} value={value} caption={caption} />
                                         </button>
-                                    ) : href ? (
-                                        <Link href={href} className={cardClassName}>
-                                            <CardContent icon={icon} title={title} value={value} caption={caption} />
-                                        </Link>
-                                    ) : (
+                                    ) : id === 'education' ? (
                                         <button
                                             type="button"
                                             onClick={() => setActiveDialog('education')}
@@ -171,6 +167,10 @@ const About = () => {
                                         >
                                             <CardContent icon={icon} title={title} value={value} caption={caption} />
                                         </button>
+                                    ) : (
+                                        <Link href="#work" className={cardClassName}>
+                                            <CardContent icon={icon} title={title} value={value} caption={caption} />
+                                        </Link>
                                     )}
                                 </motion.li>
                             ))}
@@ -182,27 +182,25 @@ const About = () => {
                             </p>
                             <div className="space-y-4 text-sm leading-7 text-[var(--muted)] sm:text-base sm:leading-8">
                                 <p>
-                                    I&apos;m Nurnoby Rahaman, a Full-Stack Software Engineer with 2.5 years of experience
+                                    I&apos;m Nurnoby Rahaman, a Full-Stack Software Engineer with 2.5+ years of experience
                                     specializing in backend development. At{' '}
                                     <strong className="font-semibold text-[var(--font-color)]">Icicle Corporation</strong> I
                                     build and maintain web applications with Node.js, Express.js, Next.js, and MongoDB,
                                     focused on API architecture, database design, and secure delivery.
                                 </p>
                                 <p>
-                                    Right now I&apos;m building the Actors&apos; Equity Platform — a workflow-driven
+                                    I&apos;m currently building the Actors&apos; Equity Platform - a workflow-driven
                                     membership product with referral validation, payment verification, admin approval,
                                     helpdesk ticketing, and role-based member management.
                                 </p>
                                 <p>
-                                    Previously at Bulipe Tech I enhanced backend APIs for Neelas, a social media platform,
-                                    cutting API response time by 25% and lifting performance by 20% through query
-                                    optimization and Redis caching. Before that, at BDEMR, I helped ship a secure MERN
-                                    hospital management ERP and reduced response times by ~30%.
+                                    Previously at Bulipe Tech, I improved backend APIs for Neelas and reduced API response
+                                    time by 25% through query optimization and Redis caching. Before that, at BDEMR, I helped
+                                    ship a secure MERN hospital management ERP and improved response times by around 30%.
                                 </p>
                                 <p>
-                                    I work across PostgreSQL, MongoDB, Prisma, Redis, Docker, and TypeScript, and I enjoy
-                                    turning complex requirements into maintainable systems — with API architecture,
-                                    performance, and clean code as the parts I care about most.
+                                    I work across PostgreSQL, MongoDB, Prisma, Redis, Docker, and TypeScript. I care most about
+                                    clean architecture, performance, and building products that are easy to maintain.
                                 </p>
                             </div>
                         </motion.div>
@@ -210,9 +208,9 @@ const About = () => {
                         <motion.div variants={fadeUp} className="mt-8">
                             <a
                                 href="#contact"
-                                className={`inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 font-semibold text-[var(--bg)] transition duration-300 hover:-translate-y-0.5 hover:shadow-xl motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${focusRing}`}
+                                className={`inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:shadow-xl motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${focusRing}`}
                             >
-                                Let&apos;s Talk
+                                Let&apos;s talk
                                 <IoIosArrowRoundForward aria-hidden="true" className="text-2xl" />
                             </a>
 
@@ -226,7 +224,7 @@ const About = () => {
                                         variants={toolItem}
                                         whileHover={{ y: -4 }}
                                         transition={{ duration: 0.2, ease: 'easeOut' }}
-                                        className="flex size-11 items-center justify-center rounded-xl border border-[var(--border)] transition-colors duration-300 hover:border-[var(--accent)]/60 hover:bg-[var(--card-bg)] motion-reduce:transition-none sm:size-12"
+                                        className="flex size-11 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--card-bg)]/60 transition-colors duration-300 hover:border-[var(--accent)]/60 hover:bg-[var(--card-bg-hover)] motion-reduce:transition-none sm:size-12"
                                     >
                                         {index === 3 ? (
                                             <PiGithubLogoThin className="text-2xl" aria-label="GitHub" />
@@ -305,7 +303,7 @@ const CardContent = ({ icon, title, value, caption }: CardContentProps) => (
         <span className="mt-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
             {title}
         </span>
-        <span className="font-changa-one text-3xl leading-none text-[var(--accent)]">{value}</span>
+        <span className="font-changa-one text-3xl leading-none text-[var(--font-color)]">{value}</span>
         <span className="text-xs leading-5 text-[var(--muted)] sm:text-[13px]">{caption}</span>
         <IoIosArrowRoundForward
             aria-hidden="true"
@@ -341,7 +339,7 @@ const EducationDetails = () => (
                             </h4>
                             <p className="mt-1 text-sm text-[var(--muted)] sm:text-base">
                                 {item.institution}
-                                <span className="text-[var(--muted)]/70"> · {item.location}</span>
+                                <span className="text-[var(--muted)]/70"> - {item.location}</span>
                             </p>
                         </div>
                         <div className="flex flex-wrap items-center gap-2">
@@ -391,8 +389,8 @@ const ExperienceDetails = () => (
                                 {item.type}
                             </span>
                             {index === 0 && (
-                                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-emerald-400">
-                                    <span className="size-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+                                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-emerald-600 dark:text-emerald-400">
+                                    <span className="size-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
                                     Current
                                 </span>
                             )}
@@ -441,13 +439,13 @@ const ExperienceDetails = () => (
                     </div>
                     <div>
                         <h5 className="flex items-center gap-2 text-sm font-semibold text-[var(--font-color)]">
-                            <span className="h-px w-4 bg-[var(--accent)]" aria-hidden="true" />
+                            <span className="h-px w-4 bg-emerald-500" aria-hidden="true" />
                             Key Achievements
                         </h5>
                         <ul className="mt-3 space-y-2">
                             {item.achievements.map((point) => (
                                 <li key={point} className="flex gap-3 text-sm leading-7 text-[var(--muted)]">
-                                    <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rounded-full bg-emerald-400" />
+                                    <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rounded-full bg-emerald-500" />
                                     <span>{point}</span>
                                 </li>
                             ))}

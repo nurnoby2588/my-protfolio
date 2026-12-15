@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { skills } from '@/assects/assets'
 import { MotionConfig, motion, type Variants } from 'motion/react'
@@ -123,7 +123,7 @@ const Skills = () => {
                 <SubAndTitle
                     subTitle="Tech Stack"
                     title="Technical Skills"
-                    desc="The tools I use to design, build, and ship production software — grouped the way I actually work with them."
+                    desc="The tools I use to design, build, and ship production software - grouped the way I actually work with them."
                     style="text-[var(--font-color)]"
                 />
 
@@ -224,9 +224,9 @@ const Skills = () => {
                         className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs leading-6 text-[var(--muted)] sm:text-[13px]"
                     >
                         <span className="font-semibold text-[var(--font-color)]">Also worked with:</span>
-                        <span>{alsoUsed.join(' · ')}</span>
+                        <span>{alsoUsed.join(' Â· ')}</span>
                         <span className="text-[var(--muted)]/80">
-                            — plus OOP, SOLID, and MVC patterns in production code.
+                            â€” plus OOP, SOLID, and MVC patterns in production code.
                         </span>
                     </motion.p>
                 </motion.div>
@@ -236,3 +236,4 @@ const Skills = () => {
 }
 
 export default Skills
+

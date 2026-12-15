@@ -32,7 +32,7 @@ const services = [
         icon: <FaServer />,
         title: 'Backend & API Development',
         description:
-            'Production REST APIs with Node.js and Express — clean routing, validation, and error handling that frontend and mobile teams can build on without friction. .NET Core (MVC) experience when a project calls for it.',
+            'Production REST APIs with Node.js and Express - clean routing, validation, and error handling that frontend and mobile teams can build on without friction. .NET Core (MVC) experience when a project calls for it.',
         tags: ['Node.js', 'Express.js', 'REST APIs', '.NET Core', 'Docker'],
     },
     {
@@ -48,7 +48,7 @@ const services = [
         icon: <FaLock />,
         title: 'Authentication & Security',
         description:
-            'JWT, Firebase Auth, and OAuth2 flows with role-based access control — secure sessions, protected routes, and permission models for products with multiple user roles.',
+            'JWT, Firebase Auth, and OAuth2 flows with role-based access control - secure sessions, protected routes, and permission models for products with multiple user roles.',
         tags: ['JWT', 'Firebase Auth', 'OAuth2', 'RBAC'],
     },
     {
@@ -56,7 +56,7 @@ const services = [
         icon: <FaCode />,
         title: 'Full-Stack Delivery',
         description:
-            'End-to-end delivery with Next.js and React on top of the API — dashboards, admin panels, and account flows built with Tailwind CSS and Material UI, shipped and maintained.',
+            'End-to-end delivery with Next.js and React on top of the API - dashboards, admin panels, and account flows built with Tailwind CSS and Material UI, shipped and maintained.',
         tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Material UI'],
     },
 ]
@@ -77,7 +77,7 @@ const Services = () => {
                 <SubAndTitle
                     subTitle="What I Do"
                     title="Services"
-                    desc="Backend-first engineering with the full stack in view — from API architecture and database design to the interfaces that sit on top of them."
+                    desc="Backend-first engineering with the full stack in view - from API architecture and database design to the interfaces that sit on top of them."
                     style="text-[var(--font-color)]"
                 />
 
@@ -130,3 +130,4 @@ const Services = () => {
 }
 
 export default Services
+

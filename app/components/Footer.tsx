@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import asstects, { emailAccount, socialAccount } from '@/assects/assets'
 import Image from 'next/image'
@@ -142,3 +142,4 @@ function Footer() {
 }
 
 export default Footer
+

@@ -1,96 +1,105 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 /* `dark:` utilities follow the app's class-based theme, not the OS setting. */
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* Light theme */
 :root {
-  --bg: #F5F7FB;
-  --font-color: #1f1e1e;
+  --bg: #f6f8fc;
+  --bg-soft: #eef3f9;
+  --font-color: #18212b;
 
-  --nav-bg: rgba(245, 247, 251, 0.493);
-  --nav-shawod: rgb(197, 196, 196);
-  --nav-item-bg: rgba(255, 255, 255, 0.5);
-  --nav-item-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-  --rightbar-bg: #EFE4D2;
-  --accent: #bb3d3d;
+  --nav-bg: rgba(246, 248, 252, 0.72);
+  --nav-shawod: rgba(24, 33, 43, 0.08);
+  --nav-item-bg: rgba(255, 255, 255, 0.72);
+  --nav-item-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --rightbar-bg: #efe4d2;
+  --accent: #d96c5c;
+  --accent-soft: rgba(217, 108, 92, 0.12);
 
-  --card-bg: #f7f7fb;
-  --card-bg-hover: #f8eefc;
-  --card-gradient-from: pink;
-  --card-gradient-via: purple;
-  --card-gradient-to: rgba(133, 20, 133, 0.76);
-  --border: #e5e5e5;
-  --border-hover: #bb3d3d;
-  --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --card-bg: rgba(255, 255, 255, 0.82);
+  --card-bg-hover: #fff3ef;
+  --card-gradient-from: #ffd7cf;
+  --card-gradient-via: #f0b6a6;
+  --card-gradient-to: #d96c5c;
+  --border: #dbe3ee;
+  --border-hover: #d96c5c;
+  --card-shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
 
   --button-bg-l: white;
   --button-bg-gradient: white;
 
-  --muted: #555555;
+  --muted: #5f6b7a;
   --text-hover: #111111;
 
-  --dialog-bg: rgba(245, 247, 251, 0.938);
-  --dialoag-card-bg: #f7f7fb;
+  --dialog-bg: rgba(246, 248, 252, 0.86);
+  --dialoag-card-bg: #fbfcff;
 
-  --card-border-hover: #FF8F8F;
-  --shadow-rgb: 0, 0, 0;
+  --card-border-hover: #d96c5c;
+  --shadow-rgb: 15, 23, 42;
 
-  --input-bg: #ffffff;
-  --input-fg: #111111;
-  --input-border: #e5e5e5;
+  --input-bg: rgba(255, 255, 255, 0.9);
+  --input-fg: #18212b;
+  --input-border: #d7e1ec;
 
-  --placeholder: #6b7280;
-  --placeholder-hover: #5f6672;
-  --placeholder-focus: #555b66;
+  --placeholder: #7a8696;
+  --placeholder-hover: #647284;
+  --placeholder-focus: #526071;
 }
 
 /* Dark theme */
 [data-theme="dark"],
 html.dark {
-  --bg: #0E1014;
-  --font-color: #ffffff;
+  --bg: #0b1117;
+  --bg-soft: #111a23;
+  --font-color: #eef4fb;
 
-  --nav-bg: rgba(13, 2, 24, 0.363);
-  --nav-shawod: rgb(78, 78, 78);
-  --nav-item-bg: var(--bg);
-  --nav-item-shadow: 0 0 0 .5px gray;
-  --rightbar-bg: #254D70;
-  --accent: #FF8F8F;
+  --nav-bg: rgba(11, 17, 23, 0.72);
+  --nav-shawod: rgba(148, 163, 184, 0.12);
+  --nav-item-bg: rgba(17, 26, 35, 0.9);
+  --nav-item-shadow: 0 0 0 1px rgba(148, 163, 184, 0.14);
+  --rightbar-bg: #254d70;
+  --accent: #f08a7a;
+  --accent-soft: rgba(240, 138, 122, 0.14);
 
-  --card-bg: #181129;
-  --card-bg-hover: #132440;
-  --card-gradient-from: #5A73FF;
-  --card-gradient-via: #b4301e;
-  --card-gradient-to: #2CC6A0;
-  --border: #44444E;
-  --border-hover: #113a70;
-  --card-shadow: 0 4px 10px rgba(255, 255, 255, 0.06), 0 20px 40px rgba(255, 255, 255, 0.10);
+  --card-bg: rgba(17, 26, 35, 0.82);
+  --card-bg-hover: #162231;
+  --card-gradient-from: #f08a7a;
+  --card-gradient-via: #d96c5c;
+  --card-gradient-to: #7ccfb2;
+  --border: #243244;
+  --border-hover: #f08a7a;
+  --card-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
 
   --button-bg-l: black;
   --button-bg-gradient: black;
 
-  --muted: #cccccc;
-  --text-hover: #e6e6e6;
-  --card-border-hover: #ffffff;
+  --muted: #a8b6c7;
+  --text-hover: #f8fafc;
+  --card-border-hover: #f08a7a;
   --shadow-rgb: 0, 0, 0;
 
-  --dialog-bg: #0e1014d0;
-  --dialoag-card-bg: #132440;
+  --dialog-bg: rgba(11, 17, 23, 0.84);
+  --dialoag-card-bg: #111a23;
 
-  --input-bg: #121212;
-  --input-fg: #e8e8e8;
-  --input-border: #333333;
+  --input-bg: rgba(15, 23, 32, 0.92);
+  --input-fg: #eef4fb;
+  --input-border: #2a394b;
 
-  --placeholder: #9ba3af;
-  --placeholder-hover: #a3acb8;
-  --placeholder-focus: #b3bdc8;
+  --placeholder: #8a98a8;
+  --placeholder-hover: #a0aec0;
+  --placeholder-focus: #c0cada;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+  color: var(--font-color);
 }
 
 /* Navbar */
 .transparent-bg {
   background-color: var(--nav-bg);
-  box-shadow: .5px .5px var(--nav-shawod);
+  box-shadow: 0 1px 0 var(--nav-shawod);
 }
 
 .nab-item-bg {
@@ -103,7 +112,15 @@ html {
   font-family: var(--font-outfit), sans-serif;
   background-color: var(--bg);
   color: var(--font-color);
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 70% 45% at 10% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%),
+    radial-gradient(ellipse 50% 35% at 90% 10%, rgba(124, 207, 178, 0.08), transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
+  min-height: 100vh;
 }
 
 /* Lenis smooth scroll */
@@ -130,7 +147,7 @@ html.lenis body {
 
 /* Brand logos that are too dark to read on the dark theme */
 html.dark .logo-invert {
-  filter: invert(1);
+  filter: invert(1) brightness(1.1);
 }
 
 .font-ovo {
@@ -168,14 +185,16 @@ html.dark .logo-invert {
 }
 
 .input-theme:focus {
-  outline: 2px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
   outline-offset: 2px;
+  border-color: color-mix(in srgb, var(--accent) 70%, var(--input-border));
 }
 
 .input-theme:hover {
-  border-color: color-mix(in srgb, var(--accent) 70%, transparent);
-  transition-duration: 500ms;
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--input-border));
 }
+
+/* Utility surfaces */
 
 /* Hero motion */
 @keyframes hero-rise {
@@ -190,12 +209,12 @@ html.dark .logo-invert {
 
 @keyframes float-orb {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50%      { transform: translate3d(-28px, 30px, 0) scale(1.08); }
+  50%      { transform: translate3d(-24px, 24px, 0) scale(1.06); }
 }
 
 @keyframes avatar-ring {
-  0%        { transform: scale(1);   opacity: 0.5; }
-  70%, 100% { transform: scale(1.4); opacity: 0; }
+  0%        { transform: scale(1);   opacity: 0.55; }
+  70%, 100% { transform: scale(1.35); opacity: 0; }
 }
 
 @keyframes caret-blink {
@@ -204,29 +223,74 @@ html.dark .logo-invert {
   100%     { opacity: 1; }
 }
 
+@keyframes soft-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes work-image-scroll {
+  0%,
+  10% {
+    transform: translateY(0);
+  }
+  45%,
+  58% {
+    transform: translateY(min(0px, calc(-100% + 100cqh)));
+  }
+  92%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
 .typewriter-caret {
   display: inline-block;
-  width: 0.55em;
+  width: 0.5em;
   height: 0.95em;
-  margin-left: 0.1em;
+  margin-left: 0.12em;
   transform: translateY(0.12em);
+  border-radius: 2px;
   background-color: var(--accent);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-in   { animation: hero-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both; }
   .hero-word { animation: hero-word 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; will-change: transform, opacity, filter; }
-  .hero-orb  { animation: float-orb 22s ease-in-out infinite; }
-  .avatar-ring { animation: avatar-ring 2.8s ease-out infinite; }
-  .typewriter-caret { animation: caret-blink 1.1s steps(1, end) infinite; }
+  .hero-orb  { animation: float-orb 20s ease-in-out infinite; }
+  .avatar-ring { animation: avatar-ring 2.6s ease-out infinite; }
+  .typewriter-caret { animation: caret-blink 1.05s steps(1, end) infinite; }
+  .soft-float { animation: soft-float 5s ease-in-out infinite; }
+  .work-preview-viewport { container-type: size; }
+  /* Previews are huge screenshots: only animate them while the section is near
+     the viewport, so offscreen layers stay cheap during scroll. */
+  .work-preview-scroll {
+    animation: work-image-scroll 18s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+    animation-play-state: paused;
+  }
+  [data-preview-active="true"] .work-preview-scroll { animation-play-state: running; }
+  .group\/image:hover .work-preview-scroll,
+  .group\/image:focus-within .work-preview-scroll { animation-play-state: paused; }
 }
 
-/* Once the intro has played, keep the hero settled: re-renders, re-mounts and
-   compositor restarts must not replay the entrance (flag set by Atoms/heroIntro.ts). */
+/* Once the intro has played, keep the hero settled. */
 .hero-intro-done .hero-in,
 .hero-intro-done .hero-word {
   animation: none;
   opacity: 1;
   transform: none;
   filter: none;
+}
+
+/* Release the ~30 promoted text layers once the intro is over. */
+.hero-intro-done .hero-word {
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -1,6 +1,6 @@
-﻿"use client"
+"use client"
 
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
 import SubAndTitle from './Atoms/SubAndTitle'
 import { workData } from '@/assects/assets'
 import Image from 'next/image'
@@ -42,9 +42,33 @@ const listItem: Variants = {
 }
 
 const Work = () => {
+    const sectionRef = useRef<HTMLElement | null>(null)
+
+    // The previews are very tall screenshots animating on a loop. Running that
+    // offscreen keeps huge composited layers alive while the rest of the page
+    // scrolls, so the animation is enabled only near the viewport.
+    useEffect(() => {
+        const section = sectionRef.current
+        if (!section) return
+
+        if (typeof IntersectionObserver === 'undefined') {
+            section.dataset.previewActive = 'true'
+            return
+        }
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                section.dataset.previewActive = entry.isIntersecting ? 'true' : 'false'
+            },
+            { rootMargin: '300px 0px' },
+        )
+        observer.observe(section)
+        return () => observer.disconnect()
+    }, [])
+
     return (
         <MotionConfig reducedMotion="user">
-        <section id='work' className='relative isolate w-full scroll-mt-20 overflow-x-clip px-5 py-16 text-[var(--font-color)] sm:px-8 lg:px-[10%] lg:py-24'>
+        <section ref={sectionRef} id='work' className='relative isolate w-full scroll-mt-20 overflow-x-clip px-5 py-16 text-[var(--font-color)] sm:px-8 lg:px-[10%] lg:py-24'>
             <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -left-40 top-24 -z-10 size-96 rounded-full bg-[var(--accent)]/8 blur-3xl"
@@ -100,24 +124,27 @@ const Work = () => {
                                                 {project.liveUrl ? project.liveUrl.replace(/^https?:\/\//, '') : project.title.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.app'}
                                             </span>
                                         </div>
-                                        <div className="absolute inset-0 overflow-hidden pt-10">
-                                            <motion.div
-                                                whileHover={{ y: "-45%" }}
-                                                transition={{ duration: 6, ease: "linear" }}
-                                                className="will-change-transform"
-                                            >
+                                        <div className="work-preview-viewport absolute inset-x-0 bottom-0 top-10 overflow-hidden">
+                                            <div className="work-preview-scroll absolute inset-x-0 top-0 will-change-transform">
                                                 <Image
                                                     src={project.image}
                                                     alt={`${project.title} full page preview`}
-                                                    className="h-auto w-full object-cover object-top"
+                                                    className="block h-auto w-full object-cover object-top"
                                                     sizes="(min-width: 1024px) 50vw, 100vw"
+                                                    priority={index === 0}
                                                 />
-                                            </motion.div>
+                                            </div>
                                         </div>
-                                        {/* fade bottom */}
-                                        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[var(--card-bg)] to-transparent" />
-                                        <div className="pointer-events-none absolute bottom-3 left-1/2 z-10 -translate-x-1/2 rounded-full border border-[var(--border)] bg-[var(--card-bg)]/90 px-3 py-1 text-[10px] font-medium tracking-wide text-[var(--muted)] opacity-0 shadow-sm backdrop-blur-sm transition-opacity duration-300 group-hover/image:opacity-100 sm:text-[11px]">
-                                            Hover to explore
+                                        {/* top/bottom fades */}
+                                        <div className="pointer-events-none absolute inset-x-0 top-10 h-10 bg-gradient-to-b from-[var(--card-bg)]/35 to-transparent" />
+                                        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[var(--card-bg)] via-[var(--card-bg)]/40 to-transparent" />
+                                        <div className="pointer-events-none absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card-bg)]/90 px-3 py-1 text-[10px] font-medium tracking-wide text-[var(--muted)] shadow-sm backdrop-blur-sm sm:text-[11px]">
+                                            <span className="relative flex size-1.5" aria-hidden="true">
+                                                <span className="absolute inline-flex size-full animate-ping rounded-full bg-[var(--accent)] opacity-60 motion-reduce:hidden" />
+                                                <span className="relative inline-flex size-1.5 rounded-full bg-[var(--accent)]" />
+                                            </span>
+                                            <span className="group-hover/image:hidden">Auto preview</span>
+                                            <span className="hidden group-hover/image:inline">Paused</span>
                                         </div>
                                     </div>
                                 ) : (
@@ -132,7 +159,7 @@ const Work = () => {
                                             <p className="font-changa-one text-xl sm:text-2xl">{project.title}</p>
                                             <p className="mt-2 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg)]/60 px-3 py-1 text-[11px] text-[var(--muted)]">
                                                 <span className="size-1.5 rounded-full bg-[var(--accent)]" />
-                                                Backend system &bull; Private deployment
+                                                Backend system • Private deployment
                                             </p>
                                         </div>
                                         <div className="relative mt-1 flex gap-2" aria-hidden="true">
@@ -224,3 +251,4 @@ const Work = () => {
 }
 
 export default Work
+
