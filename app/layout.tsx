@@ -47,7 +47,7 @@ export default function RootLayout({
       className={`${outfit.variable} ${ovo.variable} ${changaOne.variable} light`}
       suppressHydrationWarning
     >
-      <body className="antialiased leading-8 overflow-x-clip">
+      <body className="antialiased overflow-x-clip">
         <script id="theme-init" dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <SmoothScroll />
         {children}

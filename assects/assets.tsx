@@ -1,8 +1,6 @@
 ﻿import profileppic from '@/assects/profilepic.jpg'
-import nurlogo from '@/assects/nurnobylogo.png'
-import { FaRegHandshake } from "react-icons/fa";
-import { MdSchool } from "react-icons/md";
-import { AiOutlineDotNet, AiOutlineProject } from "react-icons/ai";
+import nurlogo from '@/assects/nurnobylogo-mark.png'
+import { AiOutlineDotNet } from "react-icons/ai";
 import vs from '@/assects/vs.svg.webp'
 import figma from '@/assects/figma.png'
 import firebase from '@/assects/firebase.png'
@@ -52,6 +50,7 @@ import {
   SiNetlify
 } from "react-icons/si";
 import { IoLogoFirebase } from 'react-icons/io5';
+import type { StaticImageData } from 'next/image';
 
 export const skills = [
   { title: "Node.js", icon: FaNodeJs, image: node },
@@ -103,7 +102,7 @@ export type Project = {
   points: string[];
   tech: string[];
   liveUrl?: string;
-  image?: any;
+  image?: StaticImageData;
 };
 
 export const workData: Project[] = [
@@ -195,7 +194,7 @@ export const educationInfo = [
     field: "Computer Science & Engineering",
     institution: "Daffodil International University",
     location: "Savar, Dhaka",
-    period: "2019 - 2023",
+    period: "2019 – 2023",
     result: "CGPA 3.20 / 4.00",
     highlights: [
       "Built a strong foundation in software engineering, data structures, and databases.",
@@ -207,7 +206,7 @@ export const educationInfo = [
     field: "Science",
     institution: "Government Maulana Mohammad Ali College",
     location: "Tangail",
-    period: "2016 - 2018",
+    period: "2016 – 2018",
     result: "GPA 3.33 / 5.00",
     highlights: [
       "Science background with emphasis on mathematics and analytical thinking.",
@@ -218,7 +217,7 @@ export const educationInfo = [
     field: "Science",
     institution: "Shaheen School & College",
     location: "Tangail",
-    period: "2014 - 2016",
+    period: "2014 – 2016",
     result: "GPA 4.94 / 5.00",
     highlights: [
       "Achieved strong academic results with a science concentration.",
@@ -243,7 +242,7 @@ export const experienceInfo: Experience[] = [
     role: "Software Engineer",
     company: "Icicle Corporation",
     location: "Dhaka, Bangladesh",
-    period: "Jan 2025 - Present",
+    period: "Jan 2025 – Present",
     type: "Full-time",
     summary:
       "Building and maintaining production web applications with a backend-first mindset, focusing on reliable APIs, clean data models, and smooth product workflows.",
@@ -264,7 +263,7 @@ export const experienceInfo: Experience[] = [
     role: "Backend Developer",
     company: "Bulipe Tech",
     location: "Dhaka, Bangladesh",
-    period: "Jun 2024 - Dec 2024",
+    period: "Jun 2024 – Dec 2024",
     type: "Full-time",
     summary:
       "Enhanced the backend of Neelas, a social media platform, with a focus on performance, secure access, and dependable integrations.",
@@ -285,7 +284,7 @@ export const experienceInfo: Experience[] = [
     role: "Full Stack Developer",
     company: "Bangladesh Electronic Medical Record (BDEMR)",
     location: "Dhaka, Bangladesh",
-    period: "Dec 2021 - Jan 2023",
+    period: "Dec 2021 – Jan 2023",
     type: "Full-time",
     summary:
       "Helped ship a secure MERN-based hospital management ERP used in day-to-day healthcare operations.",

@@ -19,6 +19,9 @@ const stagger: Variants = {
     visible: { transition: { staggerChildren: 0.1, delayChildren: 0.05 } },
 }
 
+const focusRing =
+    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]'
+
 const navLinks = [
     { name: 'Home', href: '#top' },
     { name: 'About', href: '#about' },
@@ -52,15 +55,19 @@ function Footer() {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.15 }}
-                    className='mx-auto max-w-6xl px-5 py-12 sm:px-8 lg:px-[10%] lg:py-14'
+                    className='mx-auto max-w-6xl px-5 py-12 sm:px-8 lg:py-14'
                 >
                     <div className='grid gap-10 md:grid-cols-2 lg:grid-cols-[1.2fr_0.7fr_0.9fr] lg:gap-8'>
                         {/* Brand */}
                         <motion.div variants={fadeUp}>
-                            <Link href="#top" className="inline-block" aria-label="Go to top">
-                                <Image className='h-auto w-36 sm:w-40' src={asstects.nurlogo} alt='Nurnoby Rahaman logo' />
+                            <Link href="#top" className="inline-block rounded-xl" aria-label="Go to top">
+                                <Image
+                                    className='size-14 object-contain sm:size-16'
+                                    src={asstects.nurlogo}
+                                    alt='Nurnoby Rahaman logo'
+                                />
                             </Link>
-                            <p className='mt-4 max-w-sm text-sm leading-7 text-[var(--muted)]'>
+                            <p className='mt-4 max-w-sm text-sm leading-7 text-[var(--muted)] text-pretty'>
                                 Full-stack software engineer focused on building reliable backend systems and clean, user-friendly web products.
                             </p>
                             <div className='mt-5 space-y-3 text-sm text-[var(--muted)]'>
@@ -87,7 +94,7 @@ function Footer() {
                                     <li key={link.name}>
                                         <Link
                                             href={link.href}
-                                            className='group inline-flex items-center gap-2 text-sm text-[var(--muted)] transition-colors duration-300 hover:text-[var(--accent)]'
+                                            className={`group inline-flex items-center gap-2 text-sm text-[var(--muted)] transition-colors duration-300 hover:text-[var(--accent)] ${focusRing}`}
                                         >
                                             <span className='h-px w-0 bg-[var(--accent)] transition-all duration-300 group-hover:w-3' aria-hidden="true" />
                                             {link.name}
@@ -100,7 +107,7 @@ function Footer() {
                         {/* Social / CTA */}
                         <motion.div variants={fadeUp}>
                             <p className='text-xs font-semibold uppercase tracking-[0.2em] text-[var(--font-color)]'>Let&apos;s connect</p>
-                            <p className='mt-4 text-sm leading-7 text-[var(--muted)]'>
+                            <p className='mt-4 text-sm leading-7 text-[var(--muted)] text-pretty'>
                                 Open to opportunities and collaborations. Feel free to reach out.
                             </p>
                             <div className='mt-4 flex flex-wrap gap-3'>

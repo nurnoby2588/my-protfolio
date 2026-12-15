@@ -107,21 +107,22 @@ const Navbar: React.FC<NavbarProps> = ({ onToggleTheme }) => {
     }, [open])
 
     return (
-        <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4">
+        <header className="fixed inset-x-0 top-0 z-40 px-5 pt-3 sm:px-8 sm:pt-4">
             <nav
                 aria-label="Main"
-                className={`relative mx-auto flex max-w-5xl items-center justify-between gap-3 rounded-full border py-2 pl-3 pr-2 backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300 ${scrolled || open
+                className={`relative mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border py-2 pl-3 pr-2 backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300 ${scrolled || open
                     ? "border-[var(--border)] bg-[var(--nav-bg)] shadow-lg shadow-black/5"
                     : "border-transparent"
                     }`}
             >
                 <a href="#home" aria-label="Nurnoby Rahaman, home" className={`flex min-w-0 items-center gap-3 rounded-lg ${focusRing}`}>
-                    {/* The logo file has empty space around the mark, so the image is drawn larger than its box */}
-                    <span className="relative block h-12 w-14 shrink-0">
+                    <span className="relative block size-11 shrink-0 overflow-hidden rounded-xl">
                         <Image
                             src={asstects.nurlogo}
                             alt=""
-                            className="pointer-events-none absolute left-1/2 top-1/2 h-auto w-28 max-w-none -translate-x-[43%] -translate-y-1/2"
+                            sizes="44px"
+                            priority
+                            className="size-full object-contain"
                         />
                     </span>
                     <span className="flex min-w-0 flex-col border-l border-[var(--border)] pl-3 leading-tight">
@@ -190,7 +191,7 @@ const Navbar: React.FC<NavbarProps> = ({ onToggleTheme }) => {
 
             <div
                 id="mobile-menu"
-                className={`mx-auto mt-2 max-w-5xl origin-top rounded-3xl border border-[var(--border)] bg-[var(--input-bg)] p-3 shadow-xl transition-all duration-300 motion-reduce:transition-none lg:hidden ${open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
+                className={`mx-auto mt-2 max-w-6xl origin-top rounded-3xl border border-[var(--border)] bg-[var(--input-bg)] p-3 shadow-xl transition-all duration-300 motion-reduce:transition-none lg:hidden ${open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
                     }`}
             >
                 <ul>

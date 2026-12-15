@@ -62,7 +62,7 @@ const Header = () => {
     }, [])
 
     return (
-        <section id="home" className="relative isolate flex min-h-svh items-center overflow-hidden px-5 pb-16 pt-28 text-[var(--font-color)] sm:px-8 lg:pt-32">
+        <section id="home" className="relative isolate flex min-h-svh items-center overflow-hidden px-5 pb-14 pt-28 text-[var(--font-color)] sm:px-8 lg:pb-16">
             <div
                 aria-hidden="true"
                 className="absolute inset-0 -z-10 bg-[radial-gradient(color-mix(in_srgb,var(--border)_70%,transparent)_1px,transparent_1px)] bg-[size:26px_26px] [mask-image:radial-gradient(ellipse_at_70%_40%,black,transparent_72%)]"
@@ -92,14 +92,14 @@ const Header = () => {
                         </span>
                         <div className="min-w-0">
                             <p className="font-ovo text-xl sm:text-2xl">Nurnoby Rahaman</p>
-                            <p className="mt-1 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-700 dark:text-emerald-400">
+                            <p className="mt-1 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 text-[11px] font-semibold uppercase leading-none tracking-[0.14em] text-emerald-700 dark:text-emerald-400">
                                 <span className="size-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
                                 Available for opportunities
                             </p>
                         </div>
                     </div>
 
-                    <p className="hero-in mt-8 text-xs font-semibold uppercase tracking-[0.24em] text-[var(--accent)] sm:text-sm" style={delay(0.05)}>
+                    <p className="hero-in mt-7 text-xs font-semibold uppercase tracking-[0.24em] text-[var(--accent)] sm:text-sm" style={delay(0.05)}>
                         Full Stack Software Engineer
                     </p>
 
@@ -114,16 +114,16 @@ const Header = () => {
                         ))}
                     </h1>
 
-                    <p className="hero-in mt-5 flex min-h-[3.2em] items-baseline gap-2 font-mono text-[13px] leading-6 text-[var(--muted)] sm:min-h-[1.6em] sm:text-sm" style={delay(0.42)}>
+                    <p className="hero-in mt-4 flex min-h-[3.2em] items-baseline gap-2 font-mono text-[13px] leading-6 text-[var(--muted)] sm:min-h-[1.6em] sm:text-sm" style={delay(0.42)}>
                         <span aria-hidden="true" className="text-[var(--accent)]">&gt;_</span>
                         <Typewriter phrases={PHRASES} className="text-[var(--font-color)]" />
                     </p>
 
-                    <p className="mt-6 max-w-2xl text-base leading-7 text-[var(--muted)] sm:text-lg sm:leading-8">
+                    <p className="mt-5 max-w-2xl text-base leading-7 text-[var(--muted)] text-pretty sm:text-lg sm:leading-8">
                         <SentenceReveal text={INTRO} start={0.52} />
                     </p>
 
-                    <div className="hero-in mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style={delay(0.82)}>
+                    <div className="hero-in mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style={delay(0.82)}>
                         <a href="#work" className={`group inline-flex items-center justify-center gap-2 rounded-full bg-[var(--font-color)] px-7 py-3.5 font-semibold text-[var(--bg)] transition duration-300 hover:-translate-y-0.5 hover:shadow-xl motion-reduce:transform-none ${focusRing}`}>
                             View projects
                             <HiOutlineArrowRight aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
@@ -133,7 +133,7 @@ const Header = () => {
                         </a>
                     </div>
 
-                    <div className="hero-in mt-8 flex flex-wrap items-center gap-x-5 gap-y-3" style={delay(0.92)}>
+                    <div className="hero-in mt-7 flex flex-wrap items-center gap-x-5 gap-y-3" style={delay(0.92)}>
                         <ul className="flex gap-2">
                             {socialAccount.map((account) => (
                                 <li key={account.name}>

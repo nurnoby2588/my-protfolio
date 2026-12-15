@@ -68,7 +68,7 @@ const Work = () => {
 
     return (
         <MotionConfig reducedMotion="user">
-        <section ref={sectionRef} id='work' className='relative isolate w-full scroll-mt-20 overflow-x-clip px-5 py-16 text-[var(--font-color)] sm:px-8 lg:px-[10%] lg:py-24'>
+        <section ref={sectionRef} id='work' className='relative isolate w-full scroll-mt-20 overflow-x-clip px-5 py-16 text-[var(--font-color)] sm:px-8 lg:py-24'>
             <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -left-40 top-24 -z-10 size-96 rounded-full bg-[var(--accent)]/8 blur-3xl"
@@ -98,7 +98,7 @@ const Work = () => {
                         <motion.article
                             key={project.id}
                             variants={card}
-                            className='group relative grid overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--card-bg)] transition-colors duration-500 hover:border-[var(--accent)]/35 lg:grid-cols-2'
+                            className='group relative grid overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--card-bg)] transition-[border-color,box-shadow] duration-500 hover:border-[var(--accent)]/35 hover:shadow-[var(--card-shadow)] lg:grid-cols-2'
                         >
                             {/* hover glow */}
                             <div
@@ -120,7 +120,7 @@ const Work = () => {
                                                 <span className="size-2.5 rounded-full bg-[#febc2e]/80" />
                                                 <span className="size-2.5 rounded-full bg-[#28c840]/80" />
                                             </span>
-                                            <span className="ml-2 truncate rounded-md bg-[var(--bg)]/70 px-3 py-1 text-[10px] text-[var(--muted)] sm:text-[11px]">
+                                            <span className="ml-2 truncate rounded-md bg-[var(--bg)]/70 px-3 py-1 text-[10px] leading-4 text-[var(--muted)] sm:text-[11px]">
                                                 {project.liveUrl ? project.liveUrl.replace(/^https?:\/\//, '') : project.title.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.app'}
                                             </span>
                                         </div>
@@ -137,8 +137,8 @@ const Work = () => {
                                         </div>
                                         {/* top/bottom fades */}
                                         <div className="pointer-events-none absolute inset-x-0 top-10 h-10 bg-gradient-to-b from-[var(--card-bg)]/35 to-transparent" />
-                                        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[var(--card-bg)] via-[var(--card-bg)]/40 to-transparent" />
-                                        <div className="pointer-events-none absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card-bg)]/90 px-3 py-1 text-[10px] font-medium tracking-wide text-[var(--muted)] shadow-sm backdrop-blur-sm sm:text-[11px]">
+                                        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[var(--card-bg)] via-[var(--card-bg)]/30 to-transparent" />
+                                        <div className="pointer-events-none absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card-bg)]/90 px-3 py-1.5 text-[10px] font-medium leading-none tracking-wide text-[var(--muted)] shadow-sm backdrop-blur-sm sm:text-[11px]">
                                             <span className="relative flex size-1.5" aria-hidden="true">
                                                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-[var(--accent)] opacity-60 motion-reduce:hidden" />
                                                 <span className="relative inline-flex size-1.5 rounded-full bg-[var(--accent)]" />
@@ -157,14 +157,14 @@ const Work = () => {
                                         </span>
                                         <div className="relative text-center">
                                             <p className="font-changa-one text-xl sm:text-2xl">{project.title}</p>
-                                            <p className="mt-2 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg)]/60 px-3 py-1 text-[11px] text-[var(--muted)]">
+                                            <p className="mt-2 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg)]/60 px-3 py-1.5 text-[11px] leading-none text-[var(--muted)]">
                                                 <span className="size-1.5 rounded-full bg-[var(--accent)]" />
                                                 Backend system • Private deployment
                                             </p>
                                         </div>
                                         <div className="relative mt-1 flex gap-2" aria-hidden="true">
                                             {["API", "DB", "AUTH"].map((t) => (
-                                                <span key={t} className="rounded-md border border-[var(--border)] bg-[var(--bg)]/50 px-2.5 py-1 text-[10px] font-semibold tracking-[0.18em] text-[var(--muted)]">
+                                                <span key={t} className="rounded-md border border-[var(--border)] bg-[var(--bg)]/50 px-2.5 py-1 text-[10px] font-semibold leading-none tracking-[0.18em] text-[var(--muted)]">
                                                     {t}
                                                 </span>
                                             ))}
@@ -179,30 +179,32 @@ const Work = () => {
                                 className={`relative flex flex-col justify-center p-5 sm:p-6 lg:p-7 ${reversed ? 'lg:order-1' : ''}`}
                             >
                                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
-                                    <span className="font-changa-one text-sm tracking-[0.2em] text-[var(--accent)]">{project.number}</span>
-                                    <span className="h-px w-5 bg-[var(--border)]" aria-hidden="true" />
-                                    <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
-                                        {project.label}
+                                    <span className="font-changa-one text-sm leading-5 tracking-[0.2em] text-[var(--accent)]">{project.number}</span>
+                                    <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
+                                        <span className="h-px w-5 bg-[var(--border)]" aria-hidden="true" />
+                                        <span className="text-[11px] font-semibold uppercase leading-5 tracking-[0.16em] text-[var(--muted)]">
+                                            {project.label}
+                                        </span>
+                                        <span className="size-1 rounded-full bg-[var(--border)]" aria-hidden="true" />
+                                        <span className="text-[11px] font-medium leading-5 text-[var(--muted)]">{project.company}</span>
                                     </span>
-                                    <span className="text-[var(--border)]" aria-hidden="true">/</span>
-                                    <span className="text-[11px] font-medium text-[var(--muted)]">{project.company}</span>
                                     {project.status && (
-                                        <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-amber-600 dark:text-amber-400">
+                                        <span className="ml-0.5 inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-[10px] font-semibold uppercase leading-none tracking-[0.12em] text-amber-600 dark:text-amber-400">
                                             <span className="size-1.5 animate-pulse rounded-full bg-amber-500" />
                                             {project.status}
                                         </span>
                                     )}
                                 </div>
 
-                                <h3 className="mt-3 font-changa-one text-2xl leading-tight sm:text-[1.7rem]">
+                                <h3 className="mt-3 font-changa-one text-2xl leading-tight text-balance sm:text-[1.7rem]">
                                     {project.title}
                                 </h3>
-                                <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
+                                <p className="mt-2 text-sm leading-6 text-[var(--muted)] text-pretty">
                                     {project.summary}
                                 </p>
 
                                 <div className="mt-4">
-                                    <p className="mb-2 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--font-color)]">
+                                    <p className="mb-2 flex items-center gap-2 text-[11px] font-semibold uppercase leading-5 tracking-[0.16em] text-[var(--font-color)]">
                                         <HiOutlineSparkles className="text-[var(--accent)]" aria-hidden="true" />
                                         {project.pointsTitle}
                                     </p>
@@ -220,7 +222,7 @@ const Work = () => {
                                     {project.tech.map((t) => (
                                         <span
                                             key={t}
-                                            className="rounded-full border border-[var(--border)] bg-[var(--bg)]/60 px-2.5 py-1 text-[11px] font-medium text-[var(--muted)] transition-colors duration-300 hover:border-[var(--accent)]/40 hover:text-[var(--font-color)]"
+                                            className="rounded-full border border-[var(--border)] bg-[var(--bg)]/60 px-2.5 py-1 text-[11px] font-medium leading-5 text-[var(--muted)] transition-colors duration-300 hover:border-[var(--accent)]/40 hover:text-[var(--font-color)]"
                                         >
                                             {t}
                                         </span>

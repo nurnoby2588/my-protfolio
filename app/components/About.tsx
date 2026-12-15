@@ -50,8 +50,9 @@ const focusRing =
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]'
 
 const cardClassName =
-    'group relative flex h-full w-full flex-col items-center gap-2 rounded-2xl border border-[var(--border)] ' +
-    'bg-[var(--card-bg)]/80 px-4 py-6 text-center cursor-pointer backdrop-blur-sm transition duration-300 ' +
+    'group relative flex h-full w-full flex-row items-center gap-4 rounded-2xl border border-[var(--border)] ' +
+    'bg-[var(--card-bg)]/80 px-5 py-4 text-left cursor-pointer backdrop-blur-sm transition duration-300 ' +
+    'sm:flex-col sm:items-center sm:gap-2 sm:px-4 sm:py-6 sm:text-center ' +
     'hover:-translate-y-1 hover:border-[var(--accent)]/45 hover:bg-[var(--card-bg-hover)] hover:shadow-[var(--card-shadow)] ' +
     `${focusRing} motion-reduce:transition-none motion-reduce:hover:translate-y-0`
 
@@ -83,16 +84,21 @@ type ActiveDialog = 'education' | 'experience' | null
 
 const About = () => {
     const [activeDialog, setActiveDialog] = useState<ActiveDialog>(null)
-    const lastDialog = React.useRef<ActiveDialog>(null)
-    if (activeDialog) lastDialog.current = activeDialog
-    const shownDialog = activeDialog ?? lastDialog.current
+    // Kept so the panel keeps its content while it animates closed.
+    const [lastDialog, setLastDialog] = useState<Exclude<ActiveDialog, null>>('experience')
+    const shownDialog = activeDialog ?? lastDialog
+
+    const openDialog = (dialog: Exclude<ActiveDialog, null>) => {
+        setLastDialog(dialog)
+        setActiveDialog(dialog)
+    }
 
     return (
         <MotionConfig reducedMotion="user">
             <section
                 id="about"
                 aria-label="About me"
-                className="relative isolate w-full scroll-mt-20 overflow-x-clip px-5 py-16 text-[var(--font-color)] sm:px-8 lg:px-[8%] lg:py-24"
+                className="relative isolate w-full scroll-mt-20 overflow-x-clip px-5 py-16 text-[var(--font-color)] sm:px-8 lg:py-24"
             >
                 <div
                     aria-hidden="true"
@@ -110,7 +116,7 @@ const About = () => {
                     viewport={{ once: true, amount: 'some', margin: '0px 0px -40px 0px' }}
                     className="mx-auto grid max-w-6xl grid-cols-1 gap-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16 xl:gap-20"
                 >
-                    <motion.div variants={fadeInScale} className="order-1 mx-auto w-full max-w-xs sm:max-w-sm">
+                    <motion.div variants={fadeInScale} className="order-1 mx-auto w-full max-w-sm">
                         <div className="relative lg:sticky lg:top-28">
                             <div
                                 aria-hidden="true"
@@ -141,7 +147,7 @@ const About = () => {
                                 Get To Know
                             </p>
                             <h2 className="mt-2 font-changa-one text-4xl leading-tight sm:text-5xl">About Me</h2>
-                            <p className="mt-4 max-w-2xl text-sm leading-7 text-[var(--muted)] sm:text-base">
+                            <p className="mt-4 max-w-2xl text-sm leading-7 text-[var(--muted)] text-pretty sm:text-base">
                                 A backend-focused full-stack engineer who enjoys turning real requirements into clean, reliable systems.
                             </p>
                         </motion.div>
@@ -152,7 +158,7 @@ const About = () => {
                                     {id === 'experience' ? (
                                         <button
                                             type="button"
-                                            onClick={() => setActiveDialog('experience')}
+                                            onClick={() => openDialog('experience')}
                                             aria-haspopup="dialog"
                                             className={cardClassName}
                                         >
@@ -161,7 +167,7 @@ const About = () => {
                                     ) : id === 'education' ? (
                                         <button
                                             type="button"
-                                            onClick={() => setActiveDialog('education')}
+                                            onClick={() => openDialog('education')}
                                             aria-haspopup="dialog"
                                             className={cardClassName}
                                         >
@@ -178,9 +184,11 @@ const About = () => {
 
                         <motion.div variants={fadeUp} className="mt-8 space-y-4">
                             <p className="text-lg font-medium leading-7 text-[var(--font-color)] sm:text-xl sm:leading-8">
-                                Full-Stack Software Engineer | Backend Focused
+                                Full-Stack Software Engineer
+                                <span className="mx-2 text-[var(--accent)]" aria-hidden="true">·</span>
+                                Backend Focused
                             </p>
-                            <div className="space-y-4 text-sm leading-7 text-[var(--muted)] sm:text-base sm:leading-8">
+                            <div className="space-y-4 text-sm leading-7 text-[var(--muted)] text-pretty sm:text-base sm:leading-8">
                                 <p>
                                     I&apos;m Nurnoby Rahaman, a Full-Stack Software Engineer with 2.5+ years of experience
                                     specializing in backend development. At{' '}
@@ -189,7 +197,7 @@ const About = () => {
                                     focused on API architecture, database design, and secure delivery.
                                 </p>
                                 <p>
-                                    I&apos;m currently building the Actors&apos; Equity Platform - a workflow-driven
+                                    I&apos;m currently building the Actors&apos; Equity Platform — a workflow-driven
                                     membership product with referral validation, payment verification, admin approval,
                                     helpdesk ticketing, and role-based member management.
                                 </p>
@@ -208,7 +216,7 @@ const About = () => {
                         <motion.div variants={fadeUp} className="mt-8">
                             <a
                                 href="#contact"
-                                className={`inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:shadow-xl motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${focusRing}`}
+                                className={`inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 font-semibold text-[var(--bg)] transition duration-300 hover:-translate-y-0.5 hover:shadow-xl motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${focusRing}`}
                             >
                                 Let&apos;s talk
                                 <IoIosArrowRoundForward aria-hidden="true" className="text-2xl" />
@@ -266,8 +274,9 @@ const About = () => {
                                     <IconButton
                                         type="button"
                                         size="small"
+                                        variant="none"
                                         onClick={() => setActiveDialog(null)}
-                                        className="shrink-0 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                                        className="shrink-0 border border-[var(--border)] bg-[var(--bg)]/70 text-[var(--muted)] transition-colors duration-200 hover:border-[var(--accent)]/45 hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                                     >
                                         <IoMdClose aria-hidden="true" />
                                         <span className="sr-only">Close</span>
@@ -296,18 +305,20 @@ const CardContent = ({ icon, title, value, caption }: CardContentProps) => (
     <>
         <span
             aria-hidden="true"
-            className="flex size-10 items-center justify-center rounded-xl bg-[var(--accent)]/10 text-xl text-[var(--accent)]"
+            className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[var(--accent)]/10 text-xl text-[var(--accent)] sm:size-10"
         >
             {icon}
         </span>
-        <span className="mt-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
-            {title}
+        <span className="flex min-w-0 flex-1 flex-col items-start gap-1 sm:flex-none sm:items-center sm:gap-2">
+            <span className="font-changa-one text-2xl leading-none text-[var(--font-color)] sm:text-3xl">{value}</span>
+            <span className="text-[11px] font-semibold uppercase leading-4 tracking-[0.16em] text-[var(--muted)]">
+                {title}
+            </span>
+            <span className="text-xs leading-5 text-[var(--muted)] sm:text-[13px]">{caption}</span>
         </span>
-        <span className="font-changa-one text-3xl leading-none text-[var(--font-color)]">{value}</span>
-        <span className="text-xs leading-5 text-[var(--muted)] sm:text-[13px]">{caption}</span>
         <IoIosArrowRoundForward
             aria-hidden="true"
-            className="absolute right-3 top-3 -translate-x-1 text-xl text-[var(--accent)] opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100 motion-reduce:transition-none"
+            className="absolute right-3 top-3 hidden -translate-x-1 text-xl text-[var(--accent)] opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100 sm:block motion-reduce:transition-none"
         />
         <span className="sr-only">View details</span>
     </>
@@ -337,9 +348,9 @@ const EducationDetails = () => (
                             <h4 className="mt-2 text-lg font-semibold leading-snug text-[var(--font-color)] sm:text-xl">
                                 {item.degree}
                             </h4>
-                            <p className="mt-1 text-sm text-[var(--muted)] sm:text-base">
+                            <p className="mt-1 text-sm leading-6 text-[var(--muted)] sm:text-base">
                                 {item.institution}
-                                <span className="text-[var(--muted)]/70"> - {item.location}</span>
+                                <span className="text-[var(--muted)]/70"> — {item.location}</span>
                             </p>
                         </div>
                         <div className="flex flex-wrap items-center gap-2">
@@ -382,14 +393,20 @@ const ExperienceDetails = () => (
                     aria-hidden="true"
                     className="pointer-events-none absolute -right-10 -top-10 size-32 rounded-full bg-[var(--accent)]/10 blur-2xl"
                 />
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-5 top-5 hidden font-changa-one text-5xl leading-none text-[var(--accent)]/[0.07] sm:block"
+                >
+                    0{index + 1}
+                </div>
                 <div className="flex flex-wrap items-start justify-between gap-4">
                     <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                            <span className="inline-flex items-center rounded-full bg-[var(--accent)]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
+                            <span className="inline-flex items-center rounded-full bg-[var(--accent)]/10 px-3 py-1 text-[11px] font-semibold uppercase leading-4 tracking-[0.16em] text-[var(--accent)]">
                                 {item.type}
                             </span>
                             {index === 0 && (
-                                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-emerald-600 dark:text-emerald-400">
+                                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold uppercase leading-4 tracking-[0.12em] text-emerald-600 dark:text-emerald-400">
                                     <span className="size-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
                                     Current
                                 </span>
@@ -412,9 +429,6 @@ const ExperienceDetails = () => (
                                 {item.period}
                             </span>
                         </div>
-                    </div>
-                    <div className="pointer-events-none font-changa-one text-5xl leading-none text-[var(--accent)]/[0.07]">
-                        0{index + 1}
                     </div>
                 </div>
 

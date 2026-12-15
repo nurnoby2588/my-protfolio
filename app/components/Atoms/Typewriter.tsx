@@ -18,9 +18,13 @@ const Typewriter = ({
     className = "",
 }: TypewriterProps) => {
     const [phraseIndex, setPhraseIndex] = useState(0)
-    const [text, setText] = useState(phrases[0] ?? "")
+    // Only the visible length lives in state: the text itself is derived, so a
+    // new phrase always starts from the same, predictable position.
+    const [length, setLength] = useState(phrases[0]?.length ?? 0)
     const [deleting, setDeleting] = useState(false)
     const [reducedMotion, setReducedMotion] = useState(false)
+
+    const phrase = phrases[phraseIndex] ?? ""
 
     useEffect(() => {
         const query = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -32,33 +36,41 @@ const Typewriter = ({
     }, [])
 
     useEffect(() => {
-        const phrase = phrases[phraseIndex] ?? ""
+        if (reducedMotion) return
 
-        if (reducedMotion) {
-            setText(phrase)
-            return
-        }
+        const doneTyping = length >= phrase.length
+        const doneDeleting = length <= 0
 
-        let timer: ReturnType<typeof setTimeout>
+        // Every state change happens inside the timer so React never runs a
+        // cascading synchronous update from the effect body.
+        const delay = deleting ? (doneDeleting ? 240 : deleteSpeed) : doneTyping ? holdDuration : typeSpeed
 
-        if (!deleting && text === phrase) {
-            timer = setTimeout(() => setDeleting(true), holdDuration)
-        } else if (deleting && text === "") {
-            setDeleting(false)
-            setPhraseIndex((index) => (index + 1) % phrases.length)
-        } else {
-            timer = setTimeout(
-                () => setText(phrase.slice(0, text.length + (deleting ? -1 : 1))),
-                deleting ? deleteSpeed : typeSpeed,
-            )
-        }
+        const timer = setTimeout(() => {
+            if (deleting) {
+                if (!doneDeleting) {
+                    setLength((value) => value - 1)
+                    return
+                }
+                setDeleting(false)
+                setPhraseIndex((index) => (index + 1) % phrases.length)
+                return
+            }
+
+            if (!doneTyping) {
+                setLength((value) => value + 1)
+                return
+            }
+            setDeleting(true)
+        }, delay)
 
         return () => clearTimeout(timer)
-    }, [text, deleting, phraseIndex, phrases, reducedMotion, typeSpeed, deleteSpeed, holdDuration])
+    }, [deleting, length, phrase, phrases.length, reducedMotion, typeSpeed, deleteSpeed, holdDuration])
+
+    const visibleText = reducedMotion ? (phrases[0] ?? "") : phrase.slice(0, length)
 
     return (
         <span className={className}>
-            <span aria-hidden="true">{text}</span>
+            <span aria-hidden="true">{visibleText}</span>
             <span aria-hidden="true" className="typewriter-caret" />
             <span className="sr-only">{phrases.join(", ")}</span>
         </span>

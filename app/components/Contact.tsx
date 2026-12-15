@@ -3,7 +3,7 @@
 import React, { useState } from 'react'
 import SubAndTitle from './Atoms/SubAndTitle'
 import { motion, MotionConfig, type Variants } from "motion/react"
-import { FiArrowUpRight, FiMail, FiSend, FiMapPin } from "react-icons/fi"
+import { FiArrowUpRight, FiMail, FiMapPin } from "react-icons/fi"
 import { HiOutlinePaperAirplane } from "react-icons/hi2"
 import { emailAccount, socialAccount } from '@/assects/assets'
 
@@ -66,7 +66,7 @@ const Contact = () => {
 
     return (
         <MotionConfig reducedMotion="user">
-            <section id='contact' className='relative isolate w-full scroll-mt-20 overflow-x-clip px-5 py-16 text-[var(--font-color)] sm:px-8 lg:px-[10%] lg:py-24'>
+            <section id='contact' className='relative isolate w-full scroll-mt-20 overflow-x-clip px-5 py-16 text-[var(--font-color)] sm:px-8 lg:py-24'>
                 <div
                     aria-hidden="true"
                     className="pointer-events-none absolute -left-32 top-10 -z-10 size-80 rounded-full bg-[var(--accent)]/8 blur-3xl"
@@ -95,11 +95,17 @@ const Contact = () => {
                         <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-[var(--accent)]/10 blur-2xl" />
                         <div aria-hidden="true" className="pointer-events-none absolute -bottom-16 -left-10 size-40 rounded-full bg-[var(--accent)]/8 blur-2xl" />
 
-                        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--accent)]">Let&apos;s connect</p>
-                        <h3 className="mt-3 font-changa-one text-2xl leading-tight sm:text-3xl">
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--accent)]">Let&apos;s connect</p>
+                            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-semibold uppercase leading-none tracking-[0.12em] text-emerald-600 dark:text-emerald-400">
+                                <span className="size-1.5 animate-pulse rounded-full bg-emerald-500" aria-hidden="true" />
+                                Available
+                            </span>
+                        </div>
+                        <h3 className="mt-3 font-changa-one text-2xl leading-tight text-balance sm:text-3xl">
                             Let&apos;s build something <span className="text-[var(--accent)]">great</span> together.
                         </h3>
-                        <p className="mt-4 max-w-md text-sm leading-7 text-[var(--muted)] sm:text-[15px]">
+                        <p className="mt-4 max-w-md text-sm leading-7 text-[var(--muted)] text-pretty sm:text-[15px]">
                             I&apos;m open to backend and full-stack opportunities, freelance projects, and collaborations.
                             Whether you have a question or just want to say hi, my inbox is always open.
                         </p>
@@ -113,8 +119,8 @@ const Contact = () => {
                                     <FiMail aria-hidden="true" />
                                 </span>
                                 <div className="min-w-0">
-                                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">Email me at</p>
-                                    <p className="mt-0.5 truncate text-sm font-medium text-[var(--font-color)] sm:text-[15px]">{emailAccount}</p>
+                                    <p className="text-[11px] font-semibold uppercase leading-4 tracking-[0.16em] text-[var(--muted)]">Email me at</p>
+                                    <p className="mt-1 truncate text-sm font-medium text-[var(--font-color)] sm:text-[15px]">{emailAccount}</p>
                                 </div>
                                 <FiArrowUpRight className="ml-auto shrink-0 text-[var(--muted)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" aria-hidden="true" />
                             </a>
@@ -123,13 +129,12 @@ const Contact = () => {
                                 <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[var(--accent)]/10 text-lg text-[var(--accent)]">
                                     <FiMapPin aria-hidden="true" />
                                 </span>
-                                <div>
-                                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">Location</p>
-                                    <p className="mt-0.5 text-sm font-medium text-[var(--font-color)] sm:text-[15px]">Dhaka, Bangladesh</p>
+                                <div className="min-w-0">
+                                    <p className="text-[11px] font-semibold uppercase leading-4 tracking-[0.16em] text-[var(--muted)]">Location</p>
+                                    <p className="mt-1 text-sm font-medium text-[var(--font-color)] sm:text-[15px]">Dhaka, Bangladesh</p>
                                 </div>
-                                <span className="ml-auto inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-emerald-600 dark:text-emerald-400">
-                                    <span className="size-1.5 animate-pulse rounded-full bg-emerald-500" />
-                                    Available
+                                <span className="ml-auto hidden shrink-0 text-[11px] font-medium text-[var(--muted)] sm:block">
+                                    GMT+6
                                 </span>
                             </div>
                         </div>
@@ -210,17 +215,17 @@ const Contact = () => {
                             </label>
 
                             <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
-                                <p className="text-xs text-[var(--muted)]">
-                                    <span className="text-[var(--accent)]">*</span> I&apos;ll reply to your email directly.
+                                <p className="text-xs leading-5 text-[var(--muted)]">
+                                    I reply to every message, usually within a day.
                                 </p>
                                 <button
                                     type="submit"
                                     disabled={status.type === 'sending'}
-                                    className="group inline-flex items-center justify-center gap-2 self-start rounded-full bg-[var(--accent)] px-7 py-3 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(0,0,0,0.18)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                                    className="group inline-flex items-center justify-center gap-2 self-start rounded-full bg-[var(--accent)] px-7 py-3 text-sm font-semibold text-[var(--bg)] shadow-[0_8px_24px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-105 hover:shadow-[0_12px_28px_rgba(0,0,0,0.18)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                                 >
                                     {status.type === 'sending' ? (
                                         <>
-                                            <span className="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true" />
+                                            <span className="size-4 animate-spin rounded-full border-2 border-[var(--bg)]/40 border-t-[var(--bg)]" aria-hidden="true" />
                                             <span>Sending...</span>
                                         </>
                                     ) : (

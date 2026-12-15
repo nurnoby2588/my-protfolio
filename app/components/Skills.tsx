@@ -58,7 +58,7 @@ const groups = [
         id: 'languages',
         icon: <FaCode />,
         label: 'Languages',
-        blurb: 'Typed and untyped JavaScript, plus the markup and styling core.',
+        blurb: 'TypeScript and JavaScript, plus the markup and styling core.',
         items: ['TypeScript', 'JavaScript', 'HTML5', 'CSS3'],
     },
     {
@@ -113,7 +113,7 @@ const Skills = () => {
             <section
                 id="skill"
                 aria-label="Technical skills"
-                className="relative isolate w-full scroll-mt-20 overflow-x-clip px-5 py-16 text-[var(--font-color)] sm:px-8 lg:px-[10%] lg:py-24"
+                className="relative isolate w-full scroll-mt-20 overflow-x-clip px-5 py-16 text-[var(--font-color)] sm:px-8 lg:py-24"
             >
                 <div
                     aria-hidden="true"
@@ -123,7 +123,7 @@ const Skills = () => {
                 <SubAndTitle
                     subTitle="Tech Stack"
                     title="Technical Skills"
-                    desc="The tools I use to design, build, and ship production software - grouped the way I actually work with them."
+                    desc="The tools I use to design, build, and ship production software — grouped the way I actually work with them."
                     style="text-[var(--font-color)]"
                 />
 
@@ -155,7 +155,7 @@ const Skills = () => {
                                 {dailyDrivers.map((technology) => (
                                     <li
                                         key={technology}
-                                        className="rounded-full bg-[var(--accent)]/10 px-3 py-1 text-[11px] font-semibold text-[var(--accent)] sm:text-xs"
+                                        className="rounded-full bg-[var(--accent)]/10 px-3 py-1 text-[11px] font-semibold leading-5 text-[var(--accent)] sm:text-xs"
                                     >
                                         {technology}
                                     </li>
@@ -172,7 +172,9 @@ const Skills = () => {
                             <motion.li
                                 key={id}
                                 variants={fadeUp}
-                                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-5 transition-colors duration-300 hover:border-[var(--accent)]/40"
+                                whileHover={{ y: -4 }}
+                                transition={{ duration: 0.2, ease: 'easeOut' }}
+                                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-5 transition-[border-color,box-shadow] duration-300 hover:border-[var(--accent)]/40 hover:shadow-[var(--card-shadow)]"
                             >
                                 <div
                                     aria-hidden="true"
@@ -221,12 +223,12 @@ const Skills = () => {
 
                     <motion.p
                         variants={fadeUp}
-                        className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs leading-6 text-[var(--muted)] sm:text-[13px]"
+                        className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs leading-6 text-[var(--muted)] text-pretty sm:text-[13px]"
                     >
                         <span className="font-semibold text-[var(--font-color)]">Also worked with:</span>
-                        <span>{alsoUsed.join(' Â· ')}</span>
+                        <span>{alsoUsed.join(' · ')}</span>
                         <span className="text-[var(--muted)]/80">
-                            â€” plus OOP, SOLID, and MVC patterns in production code.
+                            — plus OOP, SOLID, and MVC patterns in production code.
                         </span>
                     </motion.p>
                 </motion.div>
